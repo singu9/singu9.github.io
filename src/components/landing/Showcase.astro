@@ -39,11 +39,11 @@ const tiles = [
 				tiles.map((tile) => (
 					<div class="rounded-tile border border-white/14 bg-white/6 p-4.5">
 						<div class="flex aspect-4/3 items-center justify-center overflow-hidden rounded-xl bg-[repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0_10px,#eef2f7_10px,#eef2f7_20px)]">
-							<span class="rounded-md bg-paper px-2.5 py-1 font-mono text-xs text-slate-500">
+							<span class="rounded-md bg-paper px-2.5 py-1 font-mono text-xs text-slate-500 dark:text-slate-300">
 								{tile.label}
 							</span>
 						</div>
-						<h3 class="mt-4 font-display text-xl font-semibold text-cloud">{tile.title}</h3>
+						<h3 class="mt-4 font-display text-xl font-semibold text-cloud dark:text-white">{tile.title}</h3>
 						<p class="mt-1.5 text-sm leading-normal text-sky-mist">{tile.body}</p>
 					</div>
 				))

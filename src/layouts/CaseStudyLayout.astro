@@ -43,26 +43,26 @@ const facts = [
 				{
 					(url || repo) && (
 						<div class="mt-6 flex flex-wrap gap-3">
-							{url && (
-								<a
-									href={url}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="inline-flex items-center gap-1.5 rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-cloud shadow-pop-sm transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-pop"
-								>
-									Visit site →
-								</a>
-							)}
-							{repo && (
-								<a
-									href={repo}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-orange-soft"
-								>
-									Repository
-								</a>
-							)}
+						{url && (
+							<a
+								href={url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-1.5 rounded-full bg-orange px-5 py-2.5 text-sm font-bold text-cloud shadow-pop-sm transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-pop dark:text-white"
+							>
+								Visit site →
+							</a>
+						)}
+						{repo && (
+							<a
+								href={repo}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-orange-soft dark:hover:bg-white/10"
+							>
+								Repository
+							</a>
+						)}
 						</div>
 					)
 				}
@@ -112,7 +112,7 @@ const facts = [
 						<span class="text-xs font-bold uppercase tracking-wider text-ink/45">
 							Next project
 						</span>
-						<span class="mt-1 block text-xl font-bold text-ink group-hover:text-navy">
+						<span class="mt-1 block text-xl font-bold text-ink group-hover:text-navy dark:group-hover:text-white">
 							{next.data.title}
 						</span>
 					</span>

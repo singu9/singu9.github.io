@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
 	return rss({
 		title: `${site.name} — Blog`,
 		description: site.description,
-		// astro.config の site を使う。未設定時はフォールバック
+		// Uses astro.config's site; falls back when unset
 		site: context.site ?? site.url,
 		items: posts.map((post) => ({
 			title: post.data.title,

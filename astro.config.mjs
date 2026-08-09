@@ -9,7 +9,7 @@ import { site } from './src/site.config.ts';
 
 // https://astro.build/config
 export default defineConfig({
-  // sitemap / RSS / canonical URL の絶対化に使う。デプロイ先に合わせて site.config.ts で変更する
+  // Used to absolutize sitemap / RSS / canonical URLs. Adjust via site.config.ts for your deploy target
   site: site.url,
   integrations: [mdx(), sitemap()],
   vite: {

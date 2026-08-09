@@ -1,21 +1,21 @@
 ---
 /*
- * SEO / OGP メタタグを一括出力する。<head> 内で使う。
- * canonical は site.url + 現在パスから自動生成する。
+ * Emits all SEO / OGP meta tags for use inside <head>.
+ * The canonical URL is generated from site.url + the current path.
  */
 import { site } from '../site.config';
 
 interface Props {
-	/** ページ固有タイトル。未指定ならサイトのフルタイトルを使う */
+	/** Page-specific title. Falls back to the site's full title */
 	title?: string;
 	description?: string;
-	/** OGP 画像（絶対 URL もしくはサイトルート基準の絶対パス） */
+	/** OGP image (absolute URL or site-root-relative absolute path) */
 	image?: string;
-	/** og:type。記事なら 'article' */
+	/** og:type. Use 'article' for posts */
 	type?: 'website' | 'article';
-	/** noindex を付けたいページ用 */
+	/** Set for pages that should not be indexed */
 	noindex?: boolean;
-	/** 記事メタ（type='article' のとき） */
+	/** Article meta (when type='article') */
 	article?: {
 		publishedTime?: Date;
 		modifiedTime?: Date;
@@ -33,10 +33,10 @@ const {
 	article,
 } = Astro.props;
 
-// タイトル: 指定があればテンプレートを適用、なければサイトのフルタイトル
+// Title: apply the template when provided, otherwise use the site's full title
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 
-// canonical / OGP 用の絶対 URL。Astro.site が未設定でも壊れないようフォールバック
+// Absolute URL for canonical / OGP. Falls back when Astro.site is unset
 const baseUrl = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, baseUrl).href.replace(/(?<!:)\/{2,}/g, '/');
 const ogImage = image ? new URL(image, baseUrl).href : undefined;
@@ -56,7 +56,7 @@ const ogImage = image ? new URL(image, baseUrl).href : undefined;
 <meta property="og:locale" content={site.locale} />
 {ogImage && <meta property="og:image" content={ogImage} />}
 
-{/* article メタ */}
+{/* article meta */}
 {
 	type === 'article' && article && (
 		<>

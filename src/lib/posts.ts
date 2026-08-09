@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
-/** タグ・パス用の slug 化。空白→ハイフン、英数とハイフンのみに正規化 */
+/** Slugify for tags and paths: spaces → hyphens, keep only alphanumerics and hyphens */
 export function slugify(value: string): string {
 	return value
 		.toLowerCase()
@@ -11,15 +11,15 @@ export function slugify(value: string): string {
 		.replace(/(^-|-$)+/g, '');
 }
 
-/** 本文の語数から読了時間（分）を概算する。remark 非依存 */
+/** Estimate reading time (minutes) from body word count. Independent of remark */
 export function readingTime(body: string | undefined): number {
 	const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length;
 	return Math.max(1, Math.round(words / 200));
 }
 
 /**
- * 公開記事を新しい順で返す。
- * draft は本番ビルド（PROD）でのみ除外し、開発時は下書きも見える。
+ * Returns published posts, newest first.
+ * Drafts are only excluded in production builds (PROD); visible during development.
  */
 export async function getPublishedPosts(): Promise<Post[]> {
 	const posts = await getCollection('blog', ({ data }) =>
@@ -34,7 +34,7 @@ export interface TagInfo {
 	count: number;
 }
 
-/** 全記事から出現タグを集計し、記事数の多い順に返す */
+/** Tally tags across all posts, sorted by count descending */
 export function collectTags(posts: Post[]): TagInfo[] {
 	const map = new Map<string, TagInfo>();
 	for (const post of posts) {

@@ -10,7 +10,7 @@ export const getStaticPaths = (async () => {
 		params: { slug: post.id },
 		props: {
 			post,
-			// posts は新しい順。older = 次の要素、newer = 前の要素
+			// posts are newest-first; older = next element, newer = previous element
 			prev: posts[i + 1],
 			next: posts[i - 1],
 		},

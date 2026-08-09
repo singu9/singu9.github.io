@@ -2,7 +2,7 @@
 interface Props {
 	currentPage: number;
 	lastPage: number;
-	/** ページ1のパス。2ページ目以降は `${base}/2` を生成する */
+	/** Path of page 1; pages 2+ are built as `${base}/2` */
 	base?: string;
 }
 
@@ -15,7 +15,7 @@ const pill =
 	'inline-flex h-11 min-w-11 items-center justify-center rounded-full border-2 border-ink px-4 text-[15px] font-bold transition-[transform,box-shadow]';
 const idle =
 	'bg-cloud text-ink shadow-pop-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-pop';
-const current = 'bg-orange text-cloud shadow-pop-sm';
+const current = 'bg-orange text-cloud shadow-pop-sm dark:text-white';
 const disabled = 'cursor-not-allowed border-ink/20 text-ink/30';
 ---
 

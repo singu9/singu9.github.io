@@ -5,7 +5,7 @@ interface Props {
 	name: string;
 	count?: number;
 	active?: boolean;
-	/** リンクにしない場合は false */
+	/** Set to false to render without a link */
 	link?: boolean;
 }
 
@@ -15,8 +15,8 @@ const href = `/tags/${slugify(name)}`;
 const base =
 	'inline-flex items-center gap-1.5 rounded-chip border-2 px-3 py-1 text-[13px] font-bold transition-colors';
 const tone = active
-	? 'border-ink bg-orange text-cloud'
-	: 'border-ink/15 bg-orange-soft text-orange-deep hover:border-ink hover:bg-orange hover:text-cloud';
+	? 'border-ink bg-orange text-cloud dark:text-white'
+	: 'border-ink/15 bg-orange-soft text-orange-deep hover:border-ink hover:bg-orange hover:text-cloud hover:dark:text-white';
 ---
 
 {

@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Kepler design tokens — docs/design/design-spec.md に忠実に。
- * 色相は navy / orange の2系統＋暖色ニュートラルのみ。第3の色相を足さない。
+ * Enable class-based dark mode. Toggling `.dark` on <html> flips the tokens
+ * declared in the `.dark` block below; `dark:*` utilities are driven by it too.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Kepler design tokens — faithful to docs/design/design-spec.md.
+ * Only two hues — navy / orange — plus warm neutrals. No third hue.
  */
 @theme {
   /* Colors */
@@ -24,14 +30,14 @@
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Manrope", system-ui, sans-serif;
 
-  /* Hard offset shadows — comic/pop feel. ぼかしは使わない */
+  /* Hard offset shadows — comic/pop feel. No blur */
   --shadow-pop-sm: 3px 3px 0 var(--color-ink);
   --shadow-pop: 6px 6px 0 var(--color-ink);
   --shadow-pop-lg: 8px 8px 0 var(--color-ink);
   --shadow-pop-orange: 6px 6px 0 var(--color-orange);
   --shadow-pop-white: 5px 5px 0 var(--color-cloud);
 
-  /* Radii — chunky: cards 14–20px, buttons pill(999px は rounded-full を使う) */
+  /* Radii — chunky: cards 14–20px, buttons pill (999px via rounded-full) */
   --radius-card: 20px;
   --radius-tile: 16px;
   --radius-chip: 14px;
@@ -52,7 +58,7 @@
       transform: rotate(-360deg);
     }
   }
-  /* ステッカーのドリフト。回転角は要素側の --r で指定する */
+  /* Sticker drift. Tilt angle comes from each element's --r */
   @keyframes drift {
     0%,
     100% {
@@ -73,7 +79,30 @@
   }
 }
 
+/*
+ * Dark mode palette. Overriding the CSS custom properties flips every utility
+ * that resolves through `var(--color-*)`, so surfaces and text swap together.
+ * navy / orange accents keep their light-mode values to stay punchy on dark.
+ */
+.dark {
+  --color-paper: #0b1020;
+  --color-ink: #e6ebf7;
+  --color-cloud: #172033;
+  --color-line: rgb(255 255 255 / 0.14);
+  --shadow-pop-sm: 3px 3px 0 rgb(230 235 247 / 0.35);
+  --shadow-pop: 6px 6px 0 rgb(230 235 247 / 0.35);
+  --shadow-pop-lg: 8px 8px 0 rgb(230 235 247 / 0.35);
+  --shadow-pop-white: 5px 5px 0 #ffffff;
+}
+
 @layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
@@ -98,11 +127,16 @@
     outline: 2px solid var(--color-orange);
     outline-offset: 2px;
   }
+
+  /* Work filter buttons: keep white text on the active orange pill in dark mode */
+  html.dark .filter-btn.is-active {
+    color: #ffffff;
+  }
 }
 
 /*
- * 記事本文（Markdown/MDX）のタイポグラフィ。
- * デザイントークンに準拠し、ハードシャドウ等のポップ調をブログでも保つ。
+ * Article body (Markdown/MDX) typography.
+ * Follows the design tokens, keeping the pop-style hard shadows in blog prose.
  */
 @layer components {
   .prose {
@@ -121,6 +155,11 @@
     color: var(--color-navy);
     letter-spacing: -0.02em;
     line-height: 1.25;
+  }
+  .dark .prose h2,
+  .dark .prose h3,
+  .dark .prose h4 {
+    color: #8ab4ff;
   }
   .prose h2 {
     margin-top: 2em;
@@ -146,10 +185,16 @@
   .prose a:hover {
     color: var(--color-orange);
   }
+  .dark .prose a {
+    color: var(--color-orange-glow);
+  }
 
   .prose strong {
     color: var(--color-navy);
     font-weight: 700;
+  }
+  .dark .prose strong {
+    color: #8ab4ff;
   }
 
   .prose ul,
@@ -177,8 +222,12 @@
     font-weight: 500;
     color: var(--color-ink);
   }
+  .dark .prose blockquote {
+    background: rgb(249 115 22 / 0.12);
+    color: var(--color-orange-glow);
+  }
 
-  /* インラインコード */
+  /* Inline code */
   .prose :not(pre) > code {
     background: var(--color-orange-soft);
     color: var(--color-orange-deep);
@@ -188,7 +237,7 @@
     font-weight: 600;
   }
 
-  /* コードブロック（Shiki が背景色を付与するので枠・余白のみ担当） */
+  /* Code blocks (Shiki paints the background; we handle border & padding) */
   .prose pre {
     border: 2px solid var(--color-ink);
     border-radius: var(--radius-tile);

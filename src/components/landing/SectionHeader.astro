@@ -1,5 +1,5 @@
 ---
-// セクション見出し（eyebrow + h2 + サブテキスト）。配色は載る地の色で切り替える
+// Section heading (eyebrow + h2 + subtext). Colors switch based on the section's backdrop
 interface Props {
 	eyebrow: string;
 	title: string;
@@ -14,13 +14,13 @@ const { eyebrow, title, sub, on, class: className = 'max-w-[640px] mb-12' } = As
 	<span
 		class:list={[
 			'text-[13px] font-bold tracking-[0.12em] uppercase',
-			on === 'orange' ? 'text-cloud' : 'text-orange-glow',
+			on === 'orange' ? 'text-cloud dark:text-white' : 'text-orange-glow',
 		]}>{eyebrow}</span
 	>
 	<h2
 		class:list={[
 			'mt-3 text-[44px] leading-tight font-bold tracking-[-0.02em]',
-			on === 'orange' ? 'text-ink' : 'text-cloud',
+			on === 'orange' ? 'text-ink dark:text-navy' : 'text-cloud dark:text-white',
 		]}
 	>
 		{title}

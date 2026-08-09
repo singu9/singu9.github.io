@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/blog/PageBanner.astro';
 
-// Pagefind の UI アセットは `pnpm build`（astro build && pagefind）後に dist/pagefind/ へ生成される。
-// dev では存在しないため、検索は build/preview・本番で動作する。
+// Pagefind's UI assets are generated into dist/pagefind/ by `pnpm build` (astro build && pagefind).
+// They don't exist in dev, so search works in build/preview and production.
 ---
 
 <BaseLayout title="Search" description="Search posts and projects across the site.">
@@ -19,7 +19,7 @@ import PageBanner from '../components/blog/PageBanner.astro';
 </BaseLayout>
 
 <style is:global>
-	/* Pagefind UI をデザイントークンに合わせる */
+	/* Match the Pagefind UI to the design tokens */
 	.kepler-search {
 		--pagefind-ui-primary: var(--color-navy);
 		--pagefind-ui-text: var(--color-ink);
@@ -29,6 +29,10 @@ import PageBanner from '../components/blog/PageBanner.astro';
 		--pagefind-ui-border-width: 2px;
 		--pagefind-ui-border-radius: 14px;
 		--pagefind-ui-font: var(--font-body);
+	}
+	html.dark .kepler-search {
+		--pagefind-ui-primary: #8ab4ff;
+		--pagefind-ui-border: rgb(255 255 255 / 0.14);
 	}
 	.kepler-search .pagefind-ui__search-input {
 		font-weight: 600;
@@ -41,9 +45,12 @@ import PageBanner from '../components/blog/PageBanner.astro';
 		font-family: var(--font-display);
 		color: var(--color-navy);
 	}
+	html.dark .kepler-search .pagefind-ui__result-title a {
+		color: #8ab4ff;
+	}
 </style>
 
-<!-- Pagefind UI は build 成果物（dist/pagefind/）にのみ存在するため is:inline で実行時読み込みする -->
+<!-- The Pagefind UI only ships in the build output (dist/pagefind/), so load it at runtime via is:inline -->
 <script src="/pagefind/pagefind-ui.js" is:inline></script>
 <script is:inline>
 	window.addEventListener('DOMContentLoaded', () => {

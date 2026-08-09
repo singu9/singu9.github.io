@@ -1,9 +1,9 @@
 ---
-// LP Hero — docs/design/kepler-landing.html の HERO セクションに忠実に
+// LP Hero — faithful to the HERO section of docs/design/kepler-landing.html
 const avatars = [
-	{ initials: 'JK', class: 'bg-orange text-cloud' },
-	{ initials: 'MA', class: 'bg-cloud text-navy -ml-2.5' },
-	{ initials: 'RS', class: 'bg-orange-bright text-cloud -ml-2.5' },
+	{ initials: 'JK', class: 'bg-orange text-cloud dark:text-white' },
+	{ initials: 'MA', class: 'bg-cloud text-navy -ml-2.5 dark:bg-white dark:text-navy' },
+	{ initials: 'RS', class: 'bg-orange-bright text-cloud -ml-2.5 dark:text-white' },
 ];
 ---
 
@@ -24,16 +24,16 @@ const avatars = [
 			class="absolute top-14 left-[44%] z-1 size-[22px] rounded-md bg-orange [--r:18deg] animate-drift"
 		></span>
 		<span
-			class="absolute top-50 left-1.5 z-1 size-4 rounded-full bg-cloud [--r:0deg] animate-drift-alt"
+			class="absolute top-50 left-1.5 z-1 size-4 rounded-full bg-cloud [--r:0deg] animate-drift-alt dark:bg-white"
 		></span>
 
 		<div class="relative z-2">
 			<span
-				class="inline-flex items-center gap-2 rounded-full bg-orange px-3.5 py-[7px] text-[13px] font-bold tracking-[0.01em] text-cloud"
+				class="inline-flex items-center gap-2 rounded-full bg-orange px-3.5 py-[7px] text-[13px] font-bold tracking-[0.01em] text-cloud dark:text-white"
 				>✦ Astro 7 &nbsp;·&nbsp; 100 Lighthouse</span
 			>
 			<h1
-				class="mt-5 text-5xl leading-[0.98] font-bold tracking-[-0.03em] text-cloud md:text-[70px]"
+				class="mt-5 text-5xl leading-[0.98] font-bold tracking-[-0.03em] text-cloud md:text-[70px] dark:text-white"
 			>
 				One template.<br />Every idea in <span class="relative whitespace-nowrap text-orange-bright"
 					>orbit<svg
@@ -59,12 +59,12 @@ const avatars = [
 			<div class="mt-8 flex flex-wrap gap-3.5">
 				<a
 					href="#pricing"
-					class="rounded-full bg-orange px-7 py-[15px] font-bold text-cloud shadow-pop-white transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-cloud)]"
+					class="rounded-full bg-orange px-7 py-[15px] font-bold text-cloud shadow-pop-white transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-cloud)] dark:text-white"
 					>Start building →</a
 				>
 				<a
 					href="#showcase"
-					class="rounded-full border-2 border-cloud bg-cloud px-7 py-[15px] font-bold text-navy transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+					class="rounded-full border-2 border-cloud bg-cloud px-7 py-[15px] font-bold text-navy transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 dark:border-white dark:bg-white dark:text-navy"
 					>See it live</a
 				>
 			</div>
@@ -83,7 +83,7 @@ const avatars = [
 						))
 					}
 				</div>
-				<span>Loved by <strong class="text-cloud">12,000+</strong> builders</span>
+				<span>Loved by <strong class="text-cloud dark:text-white">12,000+</strong> builders</span>
 			</div>
 		</div>
 
@@ -100,19 +100,19 @@ const avatars = [
 				class="absolute h-[62%] w-[62%] rounded-full border-2 border-white/30 animate-orbit-spin-rev"
 			>
 				<span
-					class="absolute -bottom-[7px] left-1/2 -ml-[7px] size-3.5 rounded bg-cloud"
+					class="absolute -bottom-[7px] left-1/2 -ml-[7px] size-3.5 rounded bg-cloud dark:bg-white"
 				></span>
 			</div>
 			<div
 				class="relative flex h-[40%] w-[40%] items-center justify-center rounded-[26px] bg-orange shadow-pop-lg"
 			>
 				<span
-					class="absolute h-5 w-11 -rotate-[28deg] rounded-full border-[3px] border-cloud"
+					class="absolute h-5 w-11 -rotate-[28deg] rounded-full border-[3px] border-cloud dark:border-white"
 				></span>
-				<span class="size-4 rounded-full bg-cloud"></span>
+				<span class="size-4 rounded-full bg-cloud dark:bg-white"></span>
 			</div>
 			<span class="absolute top-[8%] right-[10%] text-[26px] text-orange">✦</span>
-			<span class="absolute bottom-[10%] left-[6%] text-xl text-cloud">✦</span>
+			<span class="absolute bottom-[10%] left-[6%] text-xl text-cloud dark:text-white">✦</span>
 		</div>
 	</header>
 

@@ -1,34 +1,34 @@
 /*
- * サイト設定 — テーマ利用者が最初に編集するファイル。
- * ここを書き換えるだけでメタ情報・OGP・RSS・フッターの表記が切り替わる。
- * テーマ内部（src/components 以下）はこの値を参照するだけで、ハードコードしない。
+ * Site settings — the first file a theme user edits.
+ * Change these values to update meta info, OGP, RSS, and footer labels.
+ * Theme internals (src/components) reference this config instead of hardcoding.
  */
 export const site = {
-  /** サイト名。<title> のテンプレートやロゴ、RSS タイトルに使う */
+  /** Site name. Used for <title> templates, the logo, and the RSS title */
   name: 'singu9.github.io',
-  /** トップページなどタイトル未指定時のフルタイトル */
+  /** Full site title when no per-page title is set (e.g. home page) */
   title: 'Singu9',
-  /** タイトルテンプレート。%s に各ページの title が入る */
+  /** Title template. %s is replaced with each page's title */
   titleTemplate: '%s — singu9',
-  /** 既定の meta description。ページ側で上書き可能 */
+  /** Default meta description. Can be overridden per page */
   description: 'The versatile Astro starter for blogs, portfolios, and landing pages.',
-  /** 本番 URL（末尾スラッシュなし）。デプロイ先に合わせて変更する */
+  /** Production URL (no trailing slash). Change to match your deploy target */
   url: 'https://singu9.github.io',
-  /** コンテンツ言語 */
+  /** Content language */
   locale: 'en',
-  /** 既定の著者。記事 frontmatter で上書き可能 */
+  /** Default author. Can be overridden in post frontmatter */
   author: 'singu9',
   /**
-   * 既定の OGP 画像（サイトルート基準の絶対パス）。
-   * 用意できない場合は undefined のままでよい（og:image を出力しない）。
+   * Default OGP image (absolute URL or site-root-relative absolute path).
+   * Leave undefined to skip emitting og:image when no image is available.
    */
   defaultOgImage: undefined as string | undefined,
-  /** SNS ハンドル。空文字なら該当タグを出力しない */
+  /** SNS handles. Leave empty to omit the matching tags */
   social: {
     twitter: '@astro',
     github: 'https://github.com/singu9/singu9.github.io',
   },
-  /** ブログ一覧の1ページあたり記事数 */
+  /** Number of posts per page on the blog listing */
   postsPerPage: 6,
 };
 

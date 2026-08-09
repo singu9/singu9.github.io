@@ -48,7 +48,7 @@ const items = [
 								+
 							</span>
 						</button>
-						<p data-faq-answer hidden={i !== 0} class="px-6 pb-6 text-base leading-relaxed text-slate-600">
+						<p data-faq-answer hidden={i !== 0} class="px-6 pb-6 text-base leading-relaxed text-slate-600 dark:text-slate-300">
 							{item.a}
 						</p>
 					</div>
@@ -59,7 +59,7 @@ const items = [
 </section>
 
 <script>
-	// アコーディオン: 一度に1つだけ開く（プロトタイプ準拠）
+	// Accordion: only one item stays open at a time (per the prototype)
 	const list = document.getElementById('faq-list');
 	const toggles = list?.querySelectorAll<HTMLButtonElement>('[data-faq-toggle]') ?? [];
 
