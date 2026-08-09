@@ -1,20 +1,14 @@
-# Kepler
+# singu9.github.io
 
 A versatile [Astro 7](https://astro.build) theme for **blogs, portfolios, and landing pages** —
 all driven by one cohesive design system. Navy × orange, playful-pop styling with hard
 offset shadows and an orbit motif.
 
-[![CI](https://github.com/kpab/astro-kepler/actions/workflows/ci.yml/badge.svg)](https://github.com/kpab/astro-kepler/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f97316.svg)](./LICENSE)
 [![Built with Astro](https://img.shields.io/badge/Astro-7-1e3a8a.svg?logo=astro&logoColor=white)](https://astro.build)
 
-**Demo:** https://astro-kepler.pages.dev
+**Demo:** https://singu9.github.io
 
-![Kepler landing page](docs/screenshots/home.png)
-
-> 📇 **Building a directory or listings site?** Check out **[Almanac](https://almanac.p4ni.com)** —
-> a premium Astro + Cloudflare directory theme by the same author, with full-text search,
-> an admin panel, moderated submissions, and monetization built in.
+![singu9 landing page](docs/screenshots/home.png)
 
 ## Features
 
@@ -35,12 +29,12 @@ Three presets, one design system — same tokens, typefaces, and components thro
 
 | Blog | Portfolio |
 | ---- | --------- |
-| [![Blog list](docs/screenshots/blog.png)](https://astro-kepler.pages.dev/blog/) | [![Portfolio grid](docs/screenshots/work.png)](https://astro-kepler.pages.dev/work/) |
+| [![Blog list](docs/screenshots/blog.png)](https://singu9.github.io/blog/) | [![Portfolio grid](docs/screenshots/work.png)](https://singu9.github.io/work/) |
 | Content Collections, tags, pagination, reading time, RSS | Filterable project grid with per-project case studies |
 
 | Article | Case study |
 | ------- | ---------- |
-| [![Blog post](docs/screenshots/blog-post.png)](https://astro-kepler.pages.dev/blog/designing-with-navy-and-orange/) | [![Case study](docs/screenshots/case-study.png)](https://astro-kepler.pages.dev/work/meridian-store/) |
+| [![Blog post](docs/screenshots/blog-post.png)](https://astro-kepler.pages.dev/blog/designing-with-navy-and-orange/) | [![Case study](docs/screenshots/case-study.png)](https://singu9.github.iowork/meridian-store/) |
 | MDX, Shiki highlighting, prev/next navigation | Meta block, tech tags, long-form case-study body |
 
 Full-text search (`/search`) works across posts and case studies via [Pagefind](https://pagefind.app).
@@ -58,8 +52,7 @@ Full-text search (`/search`) works across posts and case studies via [Pagefind](
 
 ## Quick start
 
-Click **[Use this template](https://github.com/kpab/astro-kepler/generate)** to create
-your own repository from Kepler, then clone it and run:
+Fork this repository, then clone it and run:
 
 ```sh
 pnpm install
@@ -107,7 +100,7 @@ it, so there are no hard-coded strings to hunt down.
 
 ```ts
 export const site = {
-  name: 'Kepler',
+  name: 'singu9',
   url: 'https://your-domain.com', // used for canonical URLs, sitemap, and RSS
   description: '...',
   postsPerPage: 6,
@@ -174,15 +167,6 @@ The demo deploys to Cloudflare Pages. Any static host works — just point it at
 
 `pnpm build` runs `astro build` followed by `pagefind --site dist`, so the search index
 ships with your site automatically.
-
-## More themes by kpab
-
-- **[Almanac](https://almanac.p4ni.com)** (premium) — a directory theme on Astro + Cloudflare
-  Workers + D1: bm25 full-text search, admin panel, moderated submissions, and featured-listing
-  monetization. [Get it on Gumroad →](https://kpab.gumroad.com/l/almanac)
-- [astro-haze](https://github.com/kpab/astro-haze) — glassmorphism theme for blogs, portfolios & landing pages
-- [Astro Keel](https://github.com/kpab/astro-keel) — minimal, neutral portfolio + blog theme
-- [Darkness](https://github.com/kpab/astro-darkness) — dark portfolio theme with a Three.js particle background
 
 ## License
 
